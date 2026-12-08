@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cwtan05o3mkym"]
+
+[ext_resource type="Script" uid="uid://b1144shvg5hla" path="res://pages/scripts/video.gd" id="1_klnau"]
+
+[node name="Video" type="Node2D" unique_id=2079076965]
+script = ExtResource("1_klnau")

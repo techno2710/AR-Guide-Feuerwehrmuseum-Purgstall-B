@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqvfx8bg47s32"]
+
+[ext_resource type="Script" uid="uid://dckphle65ff4p" path="res://pages/scripts/quiz.gd" id="1_f7ehf"]
+
+[node name="Quiz" type="Node2D" unique_id=1266516843]
+script = ExtResource("1_f7ehf")
