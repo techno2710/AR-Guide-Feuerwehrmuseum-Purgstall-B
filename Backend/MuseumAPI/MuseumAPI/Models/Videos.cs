@@ -1,6 +1,7 @@
 namespace MuseumAPI.Models;
 
-public class Videos : Exponat
+public class Videos : Asset
 {
+    //Videolänge in Sekunden
     public TimeSpan Laenge { get; set; }
 }

@@ -4,7 +4,6 @@ using MuseumAPI.Models;
 
 namespace MuseumAPI.Models;
 
-[BsonKnownTypes(typeof(Fotos), typeof(Audios), typeof(Text), typeof(Videos), typeof(Models3D))]
 public class Exponat
 {
     //Id für MongoDB
@@ -21,4 +20,8 @@ public class Exponat
     
     //Beschreibung der Ausstellungsstücke
     public string Beschreibung { get; set; } = "";
+    
+    //Position auf der Map (Koordinaten)
+    public int PositionX { get; set; }
+    public int PositionY { get; set; }
 }

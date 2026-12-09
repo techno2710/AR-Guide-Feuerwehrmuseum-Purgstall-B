@@ -13,15 +13,14 @@ public class Quizfragen
     //Fragennummer für die App
     public int FragenNr { get; set; }
 
-    //Zu welchem Exponat / Kategorie gehört die Quizfrage
+    //Zu welchem Exponat gehört die Quizfrage
     public string ExponatId { get; set; } = "";
 
-    //Frage selbst
+    //Frage und Antwort
     public string Frage { get; set; } = "";
-
-    //Antwortmöglichkeiten
     public string[] Antworten { get; set; } = ["", "", "", ""];
-
-    //Welche Antwort ist die richtige (0-3)
-    public int KorrektIndex { get; set; }
+    
+    //Siehe KorrekteAntwort.cs für Enums 1-4
+    [BsonRepresentation(BsonType.String)]
+    public KorrekteAntwort Korrekt { get; set; }
 }

@@ -1,6 +1,7 @@
 namespace MuseumAPI.Models;
 
-public class Fotos : Exponat
+public class Fotos : Asset
 {
-    public string Aufloesung { get; set; } = "";
+    public int AufloesungX { get; set; }
+    public int AufloesungY { get; set; }
 }
