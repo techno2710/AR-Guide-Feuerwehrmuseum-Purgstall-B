@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("f99b918d-f5ff-4906-860e-b21d7a760504")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("MuseumAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+124d9ea202a40ce9bdb6afd6a940ced5f5db919b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e51ab0854de1a5452ddd78b0c10a608273422018")]
 [assembly: System.Reflection.AssemblyProductAttribute("MuseumAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MuseumAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,12 +1,19 @@
+using MongoDB.Bson.Serialization.Conventions;
+using MongoDB.Driver;
+using MuseumAPI.Services;
+using MongoDB.Bson;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+// MongoDB-Feldnamen camelCase mappen --> ansonsten bekommt man einen Error wegen falscher Benennung
+var conventionPack = new ConventionPack { new CamelCaseElementNameConvention() };
+ConventionRegistry.Register("camelCase", conventionPack, _ => true);
+
 builder.Services.AddOpenApi();
+builder.Services.AddSingleton<AssetService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -14,28 +21,21 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+//Exponate ausgeben
+app.MapGet("/api/exponate", async (AssetService service) =>
+    Results.Ok(await service.GetExponate()));
 
-app.MapGet("/weatherforecast", () =>
-    {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
-    })
-    .WithName("GetWeatherForecast");
+//Exponate mit ID einzeln adressieren
+app.MapGet("/api/exponate/{id}", async (string id, AssetService service) =>
+{
+    
+    if (!ObjectId.TryParse(id, out _))
+        return Results.BadRequest(new { error = "Ungültige Id – erwartet 24-stellige Hex-Zeichenkette" });
+    
+    var exponat = await service.GetExponat(id);
+    return exponat is null
+        ? Results.NotFound()
+        : Results.Ok(exponat);
+});
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
